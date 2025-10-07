@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "bio_mobile_free",
+    "name": "Meu app free",
     "slug": "bio_mobile_free",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -43,6 +43,18 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "869c965d-29e1-4613-bead-fe20f3245037"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/869c965d-29e1-4613-bead-fe20f3245037"
     }
   }
 }

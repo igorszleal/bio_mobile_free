@@ -1,11 +1,9 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Image } from 'expo-image';
+import { StyleSheet } from 'react-native';
 
 export default function HomeScreen() {
   return (
@@ -13,86 +11,64 @@ export default function HomeScreen() {
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
       headerImage={
         <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          source={require('@/assets/images/minha-foto.jpg')} // coloque sua foto aqui
+          style={styles.headerImage}
+          // resizeMode="contain" // <- aqui, "contain" mantém toda a imagem visível
         />
       }>
+      {/* Título e saudação */}
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
+        <ThemedText type="title">Oi, eu sou o Igor!</ThemedText>
         <HelloWave />
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
 
+      {/* Informações básicas */}
+      <ThemedView style={styles.infoContainer}>
+        <ThemedText type="subtitle">Estudante de Ciência da Computação</ThemedText>
+        <ThemedText type="subtitle">Entusiasta de tecnologia</ThemedText>
+        <ThemedText type="subtitle">E tenho 20 anos</ThemedText>
+      </ThemedView>
+
+      {/* Descrição */}
+      <ThemedView style={styles.descriptionContainer}>
         <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+          Sou apaixonado por desenvolvimento de apps, viagens e criar projetos que ajudam pessoas. 
+          Este app é meu espaço para compartilhar um pouco sobre mim e minhas experiências.
         </ThemedText>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
+
+      
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  headerImage: {
+    width: '100%',
+    height: '150%',
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+  },
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    marginTop: 20, // para o texto não ficar em cima da imagem
+    paddingHorizontal: 16,
+  },
+  infoContainer: {
+    marginTop: 16,
+    paddingHorizontal: 16,
+    gap: 4,
+  },
+  descriptionContainer: {
+    marginTop: 16,
+    paddingHorizontal: 16,
+    marginBottom: 32,
   },
   stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+    marginTop: 16,
+    paddingHorizontal: 16,
   },
 });
